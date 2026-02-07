@@ -1,0 +1,307 @@
+/* ===============================
+   RESET
+================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+
+/* ===============================
+   FONDO AURORA ANIMADO
+================================ */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 20% 20%, #6ee7ff33, transparent 40%), radial-gradient(circle at 80% 30%, #8b5cf633, transparent 45%), radial-gradient(circle at 50% 80%, #22d3ee33, transparent 45%), linear-gradient(180deg, #020617, #030b22);
+    animation: fondo 20s linear infinite;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+@keyframes fondo {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        filter: hue-rotate(20deg);
+    }
+    100% {
+        filter: hue-rotate(0deg);
+    }
+}
+
+
+/* ===============================
+   TARJETA HOLOGRÁFICA
+================================ */
+
+.content {
+    position: relative;
+    max-width: 420px;
+    width: 90%;
+    padding: 42px 36px;
+    text-align: center;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(34, 211, 238, 0.25);
+    transform-style: preserve-3d;
+    animation: flotar 6s ease-in-out infinite;
+}
+
+.content::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, transparent, #22d3ee, #8b5cf6, transparent);
+    filter: blur(25px);
+    opacity: 0.7;
+    z-index: -1;
+    animation: halo 10s linear infinite;
+}
+
+@keyframes halo {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes flotar {
+    0%,
+    100% {
+        transform: translateY(0) rotateX(3deg);
+    }
+    50% {
+        transform: translateY(-12px) rotateX(3deg);
+    }
+}
+
+
+/* ===============================
+   TITULOS HOLOGRÁFICOS
+================================ */
+
+.content h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    background: linear-gradient(90deg, #6ee7ff, #22d3ee, #8b5cf6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* ===============================
+   IMAGEN 3D
+================================ */
+
+.img {
+    max-width: 340px;
+    width: 100%;
+    margin: 28px auto;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.6);
+    transform: translateZ(30px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img:hover {
+    transform: translateZ(50px) scale(1.1);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), 0 0 60px rgba(139, 92, 246, 0.7);
+}
+
+
+/* ===============================
+   BOTONES
+================================ */
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.btn {
+    position: relative;
+    padding: 16px 24px;
+    border-radius: 50px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: #fff;
+    overflow: hidden;
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.5);
+    transition: 0.4s ease;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: translateX(-120%);
+    transition: 0.6s;
+}
+
+.btn:hover::before {
+    transform: translateX(120%);
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.btn.whatsapp {
+    background: linear-gradient(135deg, #25d366, #16a34a);
+}
+
+.btn.maps {
+    background: linear-gradient(135deg, #ff3b5c, #ff1f3d);
+}
+
+
+/* ===============================
+   FECHA
+================================ */
+
+.fecha {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* ===============================
+   MENSAJE FINAL
+================================ */
+
+.te-esperamos {
+    font-size: 2.5em;
+    color: #ff1493;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px #ffb6c1;
+    margin: 30px 0;
+    animation: rebote 1s ease-in-out infinite alternate;
+}
+
+@keyframes rebote {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* ===============================
+   MENSAJE "Toca la pantalla"
+================================ */
+
+#mensaje-tocar {
+    font-size: 1.5em;
+    color: #ff69b4;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    user-select: none;
+}
+
+
+/* Portada de música */
+
+.musica-portada {
+    width: 200px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===============================
+   LLUVIA DE GORRAS
+================================ */
+
+.rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.gorro {
+    position: absolute;
+    top: -80px;
+    width: 48px;
+    opacity: 0.95;
+    animation: caer linear infinite;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.7));
+}
+
+.gorro:nth-child(odd) {
+    animation-duration: 7s;
+    animation-delay: 0s;
+}
+
+.gorro:nth-child(even) {
+    animation-duration: 9s;
+    animation-delay: 1.2s;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media(max-width:480px) {
+    .img {
+        max-width: 280px;
+    }
+    .gorro {
+        width: 32px;
+        filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
